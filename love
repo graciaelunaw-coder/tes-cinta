@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Kecocokan Pasangan (2 HP)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf6f5;
+      --card: #ffffff;
+      --maroon: #7d1538;
+      --maroon-dark: #5c0e28;
+      --pink: #fce4ec;
+      --pink-accent: #e91e63;
+      --text: #3d2c2e;
+      --muted: #7a686a;
+      --border: #edd7dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--maroon), #a31f4c);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 25px rgba(125, 21, 56, 0.06);
+    }
+
+    .script-title {
+      font-family: 'Pacifico', cursive;
+      color: var(--maroon);
+      font-size: 1.45rem;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff9fa;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--pink);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .input-group {
+      margin-bottom: 13px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--maroon);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff9fa;
+    }
+
+    .input-group input:focus {
+      border-color: var(--maroon);
+      background: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      background: var(--maroon);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn:hover {
+      background: var(--maroon-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+    }
+
+    .code-box {
+      background: var(--pink);
+      border: 1.5px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0 16px;
+    }
+
+    .code-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--maroon);
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: #fff3f6;
+      border: 1px solid var(--border);
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin: 4px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #f3e0e4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink-accent), var(--maroon));
+      transition: width 0.25s ease;
+    }
+
+    .q-number {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      min-height: 68px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--maroon);
+      background: #fff5f8;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      margin: 10px auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(var(--maroon) var(--pct, 0%), #f3e0e4 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-inner {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-val {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .score-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #fff7f9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .stat-txt {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .advice-box {
+      background: var(--pink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .advice-box h3 {
+      font-size: 0.95rem;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .advice-box p, .advice-box li {
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: var(--maroon-dark);
+    }
+
+    .advice-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .diff-list {
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: #fffdfd;
+    }
+
+    .diff-item {
+      font-size: 0.82rem;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .diff-item:last-child {
+      border-bottom: none;
+    }
+
+    .diff-q {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .diff-ans {
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">💞 Tes Kecocokan Pasangan</div>
+      <div><span class="badge">Isi di HP Masing-Masing • 20 Soal</span></div>
+    </div>
+
+    <!-- SCREEN 1: PILIH BUAT SESI ATAU GABUNG -->
+    <div id="screen-home" class="card">
+      <div class="script-title">Main di HP Masing-Masing</div>
+      <p class="subtitle">
+        Tidak perlu gantian 1 HP. Hasil baru muncul otomatis setelah <b>kedua orang selesai mengisi</b>.
+      </p>
+
+      <div class="tabs">
+        <button id="tab-create" class="tab-btn active" onclick="switchTab('create')">Buat Sesi Baru</button>
+        <button id="tab-join" class="tab-btn" onclick="switchTab('join')">Gabung Sesi</button>
+      </div>
+
+      <div id="form-create">
+        <div class="input-group">
+          <label for="create-name">Nama Kamu (Orang 1)</label>
+          <input id="create-name" type="text" placeholder="Contoh: Raka" maxlength="20" />
+        </div>
+        <button class="btn" onclick="createRoom()">Buat Kode Sesi →</button>
+      </div>
+
+      <div id="form-join" class="hidden">
+        <div class="input-group">
+          <label for="join-code">Kode Sesi dari Pasangan</label>
+          <input id="join-code" type="text" placeholder="Contoh: A1B2C3" maxlength="8" style="text-transform:uppercase;" />
+        </div>
+        <div class="input-group">
+          <label for="join-name">Nama Kamu (Orang 2)</label>
+          <input id="join-name" type="text" placeholder="Contoh: Dinda" maxlength="20" />
+        </div>
+        <button class="btn" onclick="joinRoom()">Gabung & Mulai Isi →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="screen-quiz" class="card hidden">
+      <div class="q-number" id="q-number">Pertanyaan 1 dari 20</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="q-text" id="q-text">Memuat pertanyaan...</div>
+
+      <div class="options">
+        <button class="opt-btn" onclick="answer('Setuju')">😊 <span>Setuju</span></button>
+        <button class="opt-btn" onclick="answer('Tidak Setuju')">🙅 <span>Tidak Setuju</span></button>
+        <button class="opt-btn" onclick="answer('Belum Memikirkan')">🤔 <span>Belum Memikirkan</span></button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: MENUNGGU PASANGAN SELESAI -->
+    <div id="screen-wait" class="card hidden" style="text-align:center;">
+      <div style="font-size:2.8rem; margin-bottom:8px;">⏳</div>
+      <div class="script-title">Menunggu Pasangan Selesai</div>
+      <p class="subtitle">
+        Jawabanmu sudah tersimpan! Kirim kode di bawah ini ke pasanganmu agar ia mengisi dari HP-nya:
+      </p>
+
+      <div class="code-box">
+        <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">KODE SESI</div>
+        <div class="code-val" id="room-code-display">-</div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <span class="status-pill" id="status-p1">Orang 1: Menunggu</span>
+        <span class="status-pill" id="status-p2">Orang 2: Menunggu</span>
+      </div>
+
+      <p class="subtitle" style="font-size:0.82rem; margin-bottom:0;">
+        Halaman ini akan otomatis menampilkan hasil begitu keduanya selesai.
+      </p>
+    </div>
+
+    <!-- SCREEN 4: HASIL -->
+    <div id="screen-result" class="card hidden">
+      <div class="script-title">Hasil Kecocokan Kalian</div>
+      <p class="subtitle" id="result-names" style="font-weight:700; color:var(--maroon); margin-bottom:6px;">-</p>
+
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <div class="score-val" id="score-val">0%</div>
+          <div class="score-lbl">AKURASI</div>
+        </div>
+      </div>
+
+      <p class="subtitle" id="score-label" style="font-weight:700; color:var(--maroon-dark); margin-bottom:8px;">-</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-same">0</div>
+          <div class="stat-txt">Sama Persis</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-half">0</div>
+          <div class="stat-txt">1 Belum Yakin</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="stat-diff">0</div>
+          <div class="stat-txt">Berbeda</div>
+        </div>
+      </div>
+
+      <div class="advice-box">
+        <h3>💡 Masukan untuk Kalian</h3>
+        <p id="advice-main">-</p>
+        <ul id="advice-tips"></ul>
+      </div>
+
+      <div id="diff-section">
+        <h3 style="font-size:0.9rem; color:var(--maroon); margin-bottom:8px;">📌 Topik yang Perlu Dibahas Bareng:</h3>
+        <div class="diff-list" id="diff-list"></div>
+      </div>
+
+      <button class="btn btn-outline" onclick="location.reload()">Buat Sesi Baru</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat agar mudah dipakai tanpa bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // GANTI DENGAN FIREBASE CONFIG KAMU
+    const firebaseConfig = {
+      apiKey: "ISI_API_KEY_KAMU",
+      authDomain: "ISI_AUTH_DOMAIN_KAMU",
+      databaseURL: "ISI_DATABASE_URL_KAMU",
+      projectId: "ISI_PROJECT_ID_KAMU",
+      storageBucket: "ISI_STORAGE_BUCKET_KAMU",
+      messagingSenderId: "ISI_MESSAGING_SENDER_ID_KAMU",
+      appId: "ISI_APP_ID_KAMU"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const questions = [
+      "Kalau lagi ada masalah, sebaiknya langsung dibicarakan hari itu juga tanpa didiamkan lama.",
+      "Waktu emosi lagi memuncak, tidak apa-apa minta waktu tenang sebentar sebelum lanjut ngobrol.",
+      "Yang merasa salah harus minta maaf duluan, tanpa menunggu siapa yang lebih kuat egonya.",
+      "Masalah pribadi atau pertengkaran cukup diselesaikan berdua saja, tanpa diceritakan ke banyak orang.",
+      "Dalam bertengkar, kata-kata kasar atau saling menyalahkan tetap tidak boleh diucapkan.",
+      "Mengakui kesalahan dan benar-benar mengubah sikap lebih penting daripada sekadar minta maaf.",
+      "Kalau ada hal kecil yang mengganjal, lebih baik dibilang pelan-pelan daripada dipendam sampai meledak.",
+      "Setiap orang tetap butuh waktu sendiri (me-time) meski sedang dalam hubungan.",
+      "Kalau ada salah paham lewat chat, lebih baik diselesaikan lewat telepon atau ketemu langsung.",
+      "Mengalah sesekali demi kedamaian bersama itu wajar, selama tidak terus-menerus merugikan satu pihak.",
+      "Kebiasaan buruk yang bikin tidak nyaman sebaiknya dikomunikasikan dengan solusi, bukan sindiran.",
+      "Saat salah satu sedang sibuk atau capek, yang lain sebaiknya memberi pengertian dan tidak memaksa respon cepat.",
+      "Batas pertemanan dengan lawan jenis perlu dibicarakan jelas supaya keduanya sama-sama tenang.",
+      "Keputusan penting yang melibatkan keduanya harus diputuskan lewat diskusi, bukan sepihak.",
+      "Kalau terjadi perbedaan pendapat, tujuannya adalah mencari jalan tengah, bukan mencari siapa yang menang.",
+      "Saat salah satu sedang sedih, cukup didengarkan dulu tanpa langsung diceramahi kalau belum diminta.",
+      "Kepercayaan yang sudah rusak butuh waktu dan bukti nyata untuk dipulihkan kembali.",
+      "Evaluasi hubungan sesekali (ngobrol santai soal perasaan masing-masing) itu penting dilakukan.",
+      "Mengingat kesalahan lama saat sedang bertengkar masalah baru sebaiknya dihindari.",
+      "Kalau masalahnya sudah berulang dan sulit diatasi sendiri, tidak ada salahnya meminta saran dari orang dewasa/pihak tepercaya."
+    ];
+
+    let roomCode = "";
+    let playerSlot = "p1"; // "p1" atau "p2"
+    let currentIndex = 0;
+    let myAnswers = [];
+    let resultShown = false;
+
+    function showScreen(id) {
+      ["screen-home", "screen-quiz", "screen-wait", "screen-result"].forEach(s => {
+        document.getElementById(s).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-create").classList.toggle("active", tab === "create");
+      document.getElementById("tab-join").classList.toggle("active", tab === "join");
+      document.getElementById("form-create").classList.toggle("hidden", tab !== "create");
+      document.getElementById("form-join").classList.toggle("hidden", tab !== "join");
+    }
+
+    function generateCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function createRoom() {
+      const name = document.getElementById("create-name").value.trim() || "Orang 1";
+      roomCode = generateCode();
+      playerSlot = "p1";
+      currentIndex = 0;
+      myAnswers = [];
+
+      db.ref("rooms/" + roomCode).set({
+        createdAt: Date.now(),
+        p1: { name: name, answers: null, done: false },
+        p2: { name: "Orang 2", answers: null, done: false }
+      }).then(() => {
+        renderQuestion();
+        showScreen("screen-quiz");
+      }).catch(err => {
+        alert("Gagal terhubung ke Firebase. Pastikan firebaseConfig dan Realtime Database sudah diatur. Detail: " + err.message);
+      });
+    }
+
+    function joinRoom() {
+      const code = document.getElementById("join-code").value.trim().toUpperCase();
+      const name = document.getElementById("join-name").value.trim() || "Orang 2";
+      if (!code) {
+        alert("Masukkan kode sesi dulu ya.");
+        return;
+      }
+
+      db.ref("rooms/" + code).get().then(snap => {
+        if (!snap.exists()) {
+          alert("Kode sesi tidak ditemukan. Periksa kembali kodenya.");
+          return;
+        }
+        roomCode = code;
+        playerSlot = "p2";
+        currentIndex = 0;
+        myAnswers = [];
+
+        db.ref("rooms/" + roomCode + "/p2").update({
+          name: name,
+          done: false
+        }).then(() => {
+          renderQuestion();
+          showScreen("screen-quiz");
+        });
+      });
+    }
+
+    function renderQuestion() {
+      document.getElementById("q-number").textContent = `Pertanyaan ${currentIndex + 1} dari ${questions.length}`;
+      document.getElementById("q-text").textContent = questions[currentIndex];
+      document.getElementById("progress-bar").style.width = `${(currentIndex / questions.length) * 100}%`;
+    }
+
+    function answer(choice) {
+      myAnswers.push(choice);
+      currentIndex++;
+
+      if (currentIndex < questions.length) {
+        renderQuestion();
+      } else {
+        db.ref("rooms/" + roomCode + "/" + playerSlot).update({
+          answers: myAnswers,
+          done: true
+        }).then(() => {
+          document.getElementById("room-code-display").textContent = roomCode;
+          showScreen("screen-wait");
+          listenRoomStatus();
+        });
+      }
+    }
+
+    function listenRoomStatus() {
+      db.ref("rooms/" + roomCode).on("value", snap => {
+        if (!snap.exists() || resultShown) return;
+        const data = snap.val();
+        const p1 = data.p1 || {};
+        const p2 = data.p2 || {};
+
+        document.getElementById("status-p1").textContent =
+          `${p1.name || "Orang 1"}: ${p1.done ? "Sudah Selesai ✅" : "Belum Selesai ⏳"}`;
+        document.getElementById("status-p2").textContent =
+          `${p2.name || "Orang 2"}: ${p2.done ? "Sudah Selesai ✅" : "Belum Selesai ⏳"}`;
+
+        if (p1.done && p2.done && Array.isArray(p1.answers) && Array.isArray(p2.answers)) {
+          resultShown = true;
+          showResults(p1.name || "Orang 1", p2.name || "Orang 2", p1.answers, p2.answers);
+        }
+      });
+    }
+
+    function showResults(name1, name2, ans1, ans2) {
+      let totalScore = 0;
+      let sameCount = 0;
+      let halfCount = 0;
+      let diffCount = 0;
+      const diffItems = [];
+
+      for (let i = 0; i < questions.length; i++) {
+        const a = ans1[i];
+        const b = ans2[i];
+
+        if (a === b) {
+          totalScore += 1;
+          sameCount++;
+        } else if (a === "Belum Memikirkan" || b === "Belum Memikirkan") {
+          totalScore += 0.5;
+          halfCount++;
+          diffItems.push({ q: questions[i], a, b });
+        } else {
+          diffCount++;
+          diffItems.push({ q: questions[i], a, b });
+        }
+      }
+
+      const percent = Math.round((totalScore / questions.length) * 100);
+      document.getElementById("result-names").textContent = `${name1} ❤️ ${name2}`;
+      document.getElementById("score-val").textContent = `${percent}%`;
+      document.getElementById("score-circle").style.setProperty("--pct", `${percent}%`);
+
+      document.getElementById("stat-same").textContent = sameCount;
+      document.getElementById("stat-half").textContent = halfCount;
+      document.getElementById("stat-diff").textContent = diffCount;
+
+      const labelEl = document.getElementById("score-label");
+      const adviceMain = document.getElementById("advice-main");
+      const adviceTips = document.getElementById("advice-tips");
+      adviceTips.innerHTML = "";
+
+      let tips = [];
+      if (percent >= 85) {
+        labelEl.textContent = "✨ Sangat Selaras & Kompak!";
+        adviceMain.textContent = "Cara pandang kalian dalam menghadapi masalah sudah sangat sejalan.";
+        tips = [
+          "Pertahankan kebiasaan ngobrol jujur sebelum masalah kecil membesar.",
+          "Tetap saling menghargai kalau nanti muncul perbedaan pendapat baru."
+        ];
+      } else if (percent >= 65) {
+        labelEl.textContent = "💗 Cukup Cocok, Perlu Penyesuaian Kecil";
+        adviceMain.textContent = "Sebagian besar prinsip kalian sudah sama, tinggal menyamakan beberapa poin saja.";
+        tips = [
+          "Fokus bahas poin yang jawabannya berbeda dengan kepala dingin.",
+          "Sepakati jalan tengah yang nyaman untuk kalian berdua."
+        ];
+      } else if (percent >= 45) {
+        labelEl.textContent = "🌱 Berbeda, Butuh Obrolan Lebih Dalam";
+        adviceMain.textContent = "Gaya penyelesaian masalah kalian cukup berbeda, jadi perlu saling memahami sudut pandang.";
+        tips = [
+          "Dengarkan alasan di balik jawaban masing-masing tanpa langsung menyalahkan.",
+          "Cari kompromi yang adil untuk berdua."
+        ];
+      } else {
+        labelEl.textContent = "🧩 Banyak Perbedaan Cara Pandang";
+        adviceMain.textContent = "Cara pandang kalian cukup berbeda saat ini—ini saat yang pas untuk ngobrol terbuka.";
+        tips = [
+          "Bahasa satu per satu poin yang berbeda dalam suasana santai.",
+          "Utamakan rasa saling menghormati selama diskusi."
+        ];
+      }
+
+      if (halfCount > 0) {
+        tips.push(`Ada ${halfCount} soal yang salah satunya menjawab "Belum Memikirkan"—bisa jadi bahan obrolan seru bareng.`);
+      }
+
+      tips.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        adviceTips.appendChild(li);
+      });
+
+      const diffList = document.getElementById("diff-list");
+      const diffSection = document.getElementById("diff-section");
+      diffList.innerHTML = "";
+
+      if (diffItems.length === 0) {
+        diffSection.classList.add("hidden");
+      } else {
+        diffSection.classList.remove("hidden");
+        diffItems.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "diff-item";
+          div.innerHTML = `
+            <div class="diff-q">${item.q}</div>
+            <div class="diff-ans">${name1}: <b>${item.a}</b> • ${name2}: <b>${item.b}</b></div>
+          `;
+          diffList.appendChild(div);
+        });
+      }
+
+      showScreen("screen-result");
+    }
+  </script>
+</body>
+</html>
